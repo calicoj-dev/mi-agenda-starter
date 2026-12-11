@@ -3,7 +3,10 @@ import { cerrarSesion } from "@/app/login/acciones";
 import { NOMBRE_APP } from "@/lib/config";
 
 // Menú superior. Para agregar una sección nueva, agrega un elemento a SECCIONES.
-const SECCIONES = [{ href: "/clientes", nombre: "Clientes" }];
+const SECCIONES = [
+  { href: "/citas", nombre: "Citas" },
+  { href: "/clientes", nombre: "Clientes" },
+];
 
 export function Encabezado({ correo }: { correo?: string }) {
   return (

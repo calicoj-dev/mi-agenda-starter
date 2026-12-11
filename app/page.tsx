@@ -7,5 +7,5 @@ import { usuarioActual } from "@/lib/supabase/server";
 export default async function Inicio() {
   if (!supabaseConectado()) return <AvisoConectarSupabase />;
   const usuario = await usuarioActual();
-  redirect(usuario ? "/clientes" : "/login");
+  redirect(usuario ? "/citas" : "/login");
 }
