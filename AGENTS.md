@@ -10,8 +10,8 @@ para sus clientes y sus citas.
 - **Responde siempre en español sencillo.** La primera vez que uses una palabra técnica (tabla, commit, deploy,
   variable de entorno…), explícala en una frase.
 - Haz **un cambio pequeño a la vez**. Si te piden algo grande, propón dividirlo y empieza por la primera parte.
-- Al terminar cada cambio, di siempre: **1)** qué cambió, **2)** si hay que hacer algo en Supabase (y exactamente
-  qué), **3)** dónde verlo funcionando.
+- Al terminar cada cambio, di siempre: **1)** qué cambió, **2)** qué cambió en Supabase (o qué falta hacer allí, y
+  exactamente qué), **3)** dónde verlo funcionando.
 
 ## Cómo está hecha la app
 
@@ -29,9 +29,12 @@ para sus clientes y sus citas.
    `01_clientes.sql`: columna `user_id uuid not null default auth.uid()`, `enable row level security` y las cuatro
    reglas (ver, crear, editar, borrar) con `user_id = (select auth.uid())`. Si la tabla apunta a otra tabla del
    usuario (por ejemplo `cliente_id`), la regla de crear y editar también verifica que esa fila sea del usuario.
-2. **Tú no puedes ejecutar SQL en Supabase.** Escribe el archivo y dile a la persona: «abre el archivo, cópialo,
-   pégalo en Supabase → SQL Editor → Run». La pantalla nueva debe mostrar `AvisoCrearTabla` mientras la tabla no
-   exista (mira cómo lo hace `app/clientes/page.tsx`). Agrega la tabla a `TABLAS` en `app/api/estado/route.ts`.
+2. **Aplica el SQL tú mismo si tienes la herramienta de Supabase** (conector MCP de Supabase): antes de ejecutar,
+   dile a la persona en qué proyecto lo vas a correr y qué va a cambiar; después, comprueba que la tabla existe.
+   Guarda el SQL en `supabase/sql/` **siempre**, aunque ya lo hayas aplicado: es el registro de lo que se hizo.
+   **Si no tienes la herramienta**, dile a la persona: «abre el archivo, cópialo, pégalo en Supabase → SQL Editor →
+   Run». En los dos casos, la pantalla nueva debe mostrar `AvisoCrearTabla` mientras la tabla no exista (mira
+   `app/clientes/page.tsx`) y la tabla se agrega a `TABLAS` en `app/api/estado/route.ts`.
 3. **Nunca envíes `user_id` desde la app.** La base de datos lo pone sola.
 4. **Nunca escribas claves ni contraseñas en el código.** Las claves viven en Vercel → Settings → Environment Variables.
 5. **No instales paquetes nuevos** (npm) a menos que la persona lo pida y entienda por qué.
