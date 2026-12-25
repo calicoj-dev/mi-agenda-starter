@@ -12,21 +12,21 @@ create table if not exists public.citas (
   creado_en   timestamptz not null default now()
 );
 
+-- Permiso para usar la tabla desde la app, solo con la sesión iniciada. Las reglas de abajo deciden qué filas.
+grant select, insert, update, delete on public.citas to authenticated;
+
 alter table public.citas enable row level security;
 
 -- Cada usuario ve y cambia SOLO sus citas, y solo puede citar a SUS clientes.
-drop policy if exists "ver mis citas" on public.citas;
 create policy "ver mis citas" on public.citas
   for select using (user_id = (select auth.uid()));
 
-drop policy if exists "crear mis citas" on public.citas;
 create policy "crear mis citas" on public.citas
   for insert with check (
     user_id = (select auth.uid())
     and exists (select 1 from public.clientes c where c.id = cliente_id and c.user_id = (select auth.uid()))
   );
 
-drop policy if exists "editar mis citas" on public.citas;
 create policy "editar mis citas" on public.citas
   for update using (user_id = (select auth.uid()))
   with check (
@@ -34,6 +34,5 @@ create policy "editar mis citas" on public.citas
     and exists (select 1 from public.clientes c where c.id = cliente_id and c.user_id = (select auth.uid()))
   );
 
-drop policy if exists "borrar mis citas" on public.citas;
 create policy "borrar mis citas" on public.citas
   for delete using (user_id = (select auth.uid()));
