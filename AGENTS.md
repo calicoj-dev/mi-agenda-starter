@@ -1,6 +1,6 @@
-# Mi Agenda — instrucciones para el asistente de IA
+# Mi Agenda — instrucciones para Claude
 
-Este archivo lo leen Claude Code, Codex, Antigravity y otros asistentes. Si cambias de herramienta, las reglas siguen igual.
+Claude Code lee este archivo al empezar (`CLAUDE.md` lo importa).
 
 ## Con quién trabajas
 
@@ -26,7 +26,7 @@ para sus clientes y sus citas.
 ## Reglas
 
 1. **Tabla nueva = archivo SQL nuevo** en `supabase/sql/`, con el siguiente número, copiando el patrón de
-   `01_clientes.sql`: columna `user_id uuid not null default auth.uid()`, `enable row level security` y las cuatro
+   `01_clientes.sql`: columna `user_id uuid not null default auth.uid()`, `grant … to authenticated`, `enable row level security` y las cuatro
    reglas (ver, crear, editar, borrar) con `user_id = (select auth.uid())`. Si la tabla apunta a otra tabla del
    usuario (por ejemplo `cliente_id`), la regla de crear y editar también verifica que esa fila sea del usuario.
 2. **Aplica el SQL tú mismo si tienes la herramienta de Supabase** (conector MCP de Supabase): antes de ejecutar,
